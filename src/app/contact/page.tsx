@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Box, Container, Grid, Typography } from "@mui/material";
 import HeaderText from "../../components/HeaderText";
 import PageMargin from "../../components/PageMargin";
-import ContactForm from "../../components/ContactForm";
 import { BreadcrumbJsonLd } from "../../components/StructuredData";
 import {
   ADDRESS_TH,
@@ -14,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Contact — ติดต่อฟาร์มปลาคาร์ฟ ปากเกร็ด นนทบุรี",
   description:
-    "ติดต่อ Koi Mart Farm 46/81 หมู่ 2 แจ้งวัฒนะ 28 บางตลาด ปากเกร็ด นนทบุรี 11120 โทร 083-615-5250 ติดต่อผ่าน Line, Facebook หรือส่งข้อความผ่านฟอร์ม",
+    "ติดต่อ Koi Mart Farm 46/81 หมู่ 2 แจ้งวัฒนะ 28 บางตลาด ปากเกร็ด นนทบุรี 11120 โทร 083-615-5250 ติดต่อผ่าน Line หรือ Facebook",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
@@ -64,6 +63,7 @@ export default function ContactPage() {
             title="Contact"
             color="#E91D26"
             description={SECTION_DESCRIPTIONS.contact}
+            keepPhrases
           />
         </Box>
 
@@ -119,8 +119,7 @@ export default function ContactPage() {
         </Grid>
       </Container>
 
-      {/* Form + map on navy — ContactForm and the themed Input are styled for
-          a dark surface, matching the footer. */}
+      {/* Map on navy, matching the footer. */}
       <Box
         sx={{
           background:
@@ -129,32 +128,23 @@ export default function ContactPage() {
         }}
       >
         <Container maxWidth="lg">
-          <Grid container columnSpacing={5} rowSpacing={4}>
-            <Grid size={{ xs: 12, md: 5 }}>
-              <ContactForm />
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 7 }}>
-              <Box
-                sx={{
-                  borderRadius: "16px",
-                  overflow: "hidden",
-                  border: "1px solid rgba(197, 165, 90, 0.15)",
-                  height: { xs: 320, md: "100%" },
-                  minHeight: 320,
-                }}
-              >
-                <iframe
-                  title="แผนที่ Koi Mart Farm ปากเกร็ด นนทบุรี"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1040.735378468406!2d100.52806330942832!3d13.901343551246619!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e283667e313185%3A0xf3d9ce05d5dff8ae!2z4Lia4LiI4LiBLiDguYLguITguYjguKIg4Lih4Liy4Lij4LmM4LiXIOC4n-C4suC4o-C5jOC4oQ!5e0!3m2!1sth!2sth!4v1760697310973!5m2!1sth!2sth"
-                  width="100%"
-                  height="100%"
-                  loading="lazy"
-                  style={{ border: "none", display: "block" }}
-                />
-              </Box>
-            </Grid>
-          </Grid>
+          <Box
+            sx={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              border: "1px solid rgba(197, 165, 90, 0.15)",
+              height: { xs: 320, md: 450 },
+            }}
+          >
+            <iframe
+              title="แผนที่ Koi Mart Farm ปากเกร็ด นนทบุรี"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1040.735378468406!2d100.52806330942832!3d13.901343551246619!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e283667e313185%3A0xf3d9ce05d5dff8ae!2z4Lia4LiI4LiBLiDguYLguITguYjguKIg4Lih4Liy4Lij4LmM4LiXIOC4n-C4suC4o-C5jOC4oQ!5e0!3m2!1sth!2sth!4v1760697310973!5m2!1sth!2sth"
+              width="100%"
+              height="100%"
+              loading="lazy"
+              style={{ border: "none", display: "block" }}
+            />
+          </Box>
         </Container>
       </Box>
     </PageMargin>

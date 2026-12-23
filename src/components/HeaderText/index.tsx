@@ -7,6 +7,11 @@ interface HeaderTextProps {
   description?: string;
   /** Override when the header sits on a dark background (e.g. the footer). */
   descriptionColor?: string;
+  /**
+   * Wrap the description only at spaces and `\n`. Browsers otherwise break Thai
+   * between any two words, which can split a phrase like ปิดวันจันทร์.
+   */
+  keepPhrases?: boolean;
   /** Dedicated section pages pass "h1"; sections on the home page stay "h2". */
   component?: "h1" | "h2";
 }
@@ -16,6 +21,7 @@ function HeaderText({
   color,
   description,
   descriptionColor,
+  keepPhrases = false,
   component = "h2",
 }: HeaderTextProps) {
   return (
@@ -44,9 +50,17 @@ function HeaderText({
             fontWeight: 300,
             lineHeight: 1.8,
             px: 2,
+            ...(keepPhrases && {
+              whiteSpace: "pre-line",
+              "& > span": { display: "inline-block" },
+            }),
           }}
         >
-          {description}
+          {keepPhrases
+            ? description
+                .split(/(\s)/)
+                .map((part, i) => (part.trim() ? <span key={i}>{part}</span> : part))
+            : description}
         </Typography>
       )}
     </Box>
