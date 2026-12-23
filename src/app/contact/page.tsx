@@ -63,6 +63,7 @@ export default function ContactPage() {
             title="Contact"
             color="#E91D26"
             description={SECTION_DESCRIPTIONS.contact}
+            keepPhrases
           />
         </Box>
 

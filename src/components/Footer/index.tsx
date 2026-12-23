@@ -134,6 +134,7 @@ function Footer() {
               title="Contact Us"
               color="#FAF8F5"
               description={SECTION_DESCRIPTIONS.contact}
+              keepPhrases
               descriptionColor="rgba(250, 248, 245, 0.7)"
             />
           </Grid>
