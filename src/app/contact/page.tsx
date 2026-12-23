@@ -25,12 +25,31 @@ export const metadata: Metadata = {
   },
 };
 
-/** Plain-text NAP block — the exact detail local search results surface. */
+/**
+ * Plain-text NAP block — the exact detail local search results surface.
+ * Column sizes keep the first เวลาทำการ line unbroken: 7/5 pairs from sm, then
+ * one row from lg with extra width taken from the phone card.
+ */
 const DETAILS = [
-  { label: "ที่อยู่", value: ADDRESS_TH },
-  { label: "โทรศัพท์", value: PHONE_LOCAL, href: `tel:+66${PHONE_LOCAL.slice(1)}` },
-  { label: "เวลาทำการ", value: OPENING_HOURS_TH, multiline: true },
-  { label: "Line", value: "@koimartfarm", href: "https://lin.ee/nTAFJe2" },
+  { label: "ที่อยู่", value: ADDRESS_TH, size: { xs: 12, sm: 7, lg: 3 } },
+  {
+    label: "โทรศัพท์",
+    value: PHONE_LOCAL,
+    href: `tel:+66${PHONE_LOCAL.slice(1)}`,
+    size: { xs: 12, sm: 5, lg: 2.5 },
+  },
+  {
+    label: "เวลาทำการ",
+    value: OPENING_HOURS_TH,
+    multiline: true,
+    size: { xs: 12, sm: 7, lg: 3.5 },
+  },
+  {
+    label: "Line",
+    value: "@koimartfarm",
+    href: "https://lin.ee/nTAFJe2",
+    size: { xs: 12, sm: 5, lg: 3 },
+  },
 ];
 
 export default function ContactPage() {
@@ -50,7 +69,7 @@ export default function ContactPage() {
 
         <Grid container spacing={3} sx={{ mb: 6 }}>
           {DETAILS.map((detail) => (
-            <Grid key={detail.label} size={{ xs: 12, sm: 6, md: 3 }} sx={{ display: "flex" }}>
+            <Grid key={detail.label} size={detail.size} sx={{ display: "flex" }}>
               <Box
                 sx={{
                   // flex-grow rather than height:100% — inside a Grid item the
