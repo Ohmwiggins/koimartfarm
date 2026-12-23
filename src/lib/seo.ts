@@ -39,18 +39,18 @@ export const ADDRESS_TH =
 
 /**
  * Must match the Google Business Profile exactly (NAP consistency).
- * Source: GBP listing as of 2026-11-18 — closed Monday.
+ * Hours set by the farm on 2026-12-23 — Tue–Sun 09:00–18:00, closed Monday.
  */
 export const OPENING_HOURS = [
   {
-    days: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    days: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     opens: "09:00",
-    closes: "17:00",
+    closes: "18:00",
   },
-  { days: ["Sunday"], opens: "09:00", closes: "18:00" },
 ] as const;
 
-export const OPENING_HOURS_TH = "อังคาร–เสาร์ 09:00–17:00 น. · อาทิตย์ 09:00–18:00 น. · ปิดวันจันทร์";
+/** Two lines — render with `whiteSpace: "pre-line"`. */
+export const OPENING_HOURS_TH = "เปิดอังคาร–อาทิตย์ 09:00–18:00 น.\nปิดวันจันทร์";
 
 export const GEO = { latitude: 13.9011, longitude: 100.52 } as const;
 
@@ -117,7 +117,7 @@ export const SECTION_DESCRIPTIONS = {
   koiVarieties:
     "สายพันธุ์ปลาคาร์ฟคุณภาพจาก Koi Mart Farm — ลักษณะเด่น และความหมายเชิงสัญลักษณ์ของแต่ละสายพันธุ์",
   contact:
-    "ติดต่อสอบถามราคาปลาคาร์ฟ และนัดชมปลาที่ฟาร์ม ปากเกร็ด นนทบุรี โทร 083-615-5250 เปิดอังคาร–อาทิตย์ ปิดวันจันทร์",
+    "ติดต่อสอบถามราคาปลาคาร์ฟ และนัดชมปลาที่ฟาร์ม ปากเกร็ด นนทบุรี โทร 083-615-5250 เปิดอังคาร–อาทิตย์ 09:00–18:00 น. ปิดวันจันทร์",
 } as const;
 
 /**
