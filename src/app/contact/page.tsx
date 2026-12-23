@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/contact",
     title: "Contact — ติดต่อ Koi Mart Farm",
     description:
-      "ติดต่อ Koi Mart Farm ปากเกร็ด นนทบุรี โทร 083-615-5250 เปิดอังคาร–อาทิตย์ ปิดวันจันทร์",
+      "ติดต่อ Koi Mart Farm ปากเกร็ด นนทบุรี โทร 083-615-5250 เปิดอังคาร–อาทิตย์ 09:00–18:00 น. ปิดวันจันทร์",
   },
 };
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const DETAILS = [
   { label: "ที่อยู่", value: ADDRESS_TH },
   { label: "โทรศัพท์", value: PHONE_LOCAL, href: `tel:+66${PHONE_LOCAL.slice(1)}` },
-  { label: "เวลาทำการ", value: OPENING_HOURS_TH },
+  { label: "เวลาทำการ", value: OPENING_HOURS_TH, multiline: true },
   { label: "Line", value: "@koimartfarm", href: "https://lin.ee/nTAFJe2" },
 ];
 
@@ -86,6 +86,7 @@ export default function ContactPage() {
                     fontFamily: "var(--font-prompt)",
                     lineHeight: 1.8,
                     textDecoration: "none",
+                    ...(detail.multiline && { whiteSpace: "pre-line" }),
                     ...(detail.href && {
                       "&:hover": { color: "secondary.main" },
                     }),
